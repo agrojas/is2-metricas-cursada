@@ -1,1090 +1,341 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Informe de Evaluación — Ingeniería del Software II (FIUBA) | 2C.2026</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            800: '#1E3A8A',
-                            900: '#0F172A',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #F8FAFC;
-            color: #0F172A;
-            font-family: 'Inter', system-ui, sans-serif;
-        }
-        .chart-container {
-            position: relative;
-            width: 100%;
-        }
-        /* Estilos de impresión / exportación limpia */
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background-color: #FFFFFF !important;
-            }
-            .shadow-sm, .shadow-md {
-                box-shadow: none !important;
-                border: 1px solid #CBD5E1 !important;
-            }
-            .break-inside-avoid {
-                break-inside: avoid;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IS2 — Informe de Encuesta de Fin de Curso 2C.2026 (n=55)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+    }
+    .tab-active {
+      background-color: #1e3a8a;
+      color: #ffffff;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
-
-    <!-- Barra de Navegación Sticky -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between py-3 gap-3">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-navy-900 text-white flex items-center justify-center font-bold text-sm tracking-tight shadow-sm">
-                        IS2
-                    </div>
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 block">FIUBA · TA049 | 9521 | 7510</span>
-                        <h1 class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Evaluación Fin de Curso 2C.2026</h1>
-                    </div>
-                </div>
-
-                <!-- Navegación de Secciones -->
-                <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto max-w-full py-1" aria-label="Secciones del informe">
-                    <a href="#resumen-actual" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-blue-700 whitespace-nowrap transition">
-                        1. Resumen 2C.2026
-                    </a>
-                    <a href="#comparativa-historica" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-blue-700 whitespace-nowrap transition">
-                        2. Comparativa (2024–2026)
-                    </a>
-                    <a href="#stack-ia" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-blue-700 whitespace-nowrap transition">
-                        3. Stack & Uso de IA
-                    </a>
-                    <a href="#hoja-ruta-2027" class="nav-link px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-blue-700 whitespace-nowrap transition">
-                        4. Hoja de Ruta 2027
-                    </a>
-                </nav>
-
-                <!-- Botón Imprimir / Exportar PDF -->
-                <button onclick="window.print()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium transition shadow-sm cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
-                    </svg>
-                    <span>Imprimir / PDF</span>
-                </button>
-            </div>
+<body class="bg-slate-50 text-slate-800 antialiased">
+  <header class="bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-blue-300 bg-blue-950/80 border border-blue-800 px-3 py-1 rounded-full mb-3">
+          FIUBA · Ingeniería del Software II (TA049)
         </div>
-    </header>
+        <h1 class="text-3xl font-bold tracking-tight">Informe de Evaluación — 2C.2026</h1>
+        <p class="text-slate-300 mt-1 text-sm">
+          Muestra completa cerrada: <span class="font-semibold text-white">55 respuestas</span> (13/12/2026 – 17/12/2026) · Comparativa histórica 2C.2024–2C.2026
+        </p>
+      </div>
+      <div class="no-print flex items-center gap-3">
+        <button onclick="window.print()" class="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-lg shadow transition">
+          Imprimir / Exportar PDF
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <!-- Hero Banner Ejecutivo -->
-    <section class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white border-b border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                <div class="max-w-3xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold mb-4">
-                        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-                        <span>Reporte Ejecutivo Consolidado · Cierre 2C.2026</span>
-                    </div>
-                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-3">
-                        Informe de Evaluación — Ingeniería del Software II
-                    </h2>
-                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Análisis cuantitativo y cualitativo del <strong>2C.2026 (n = 52 respuestas)</strong>, evolución longitudinal a lo largo de cinco cuatrimestres consecutivos (<strong>2C.2024 – 2C.2026</strong>), impacto de los agentes de Inteligencia Artificial en el desarrollo y propuestas de mejora para el ciclo 2027.
-                    </p>
-                </div>
-                <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 sm:p-5 shrink-0">
-                    <div class="text-xs font-medium text-blue-200 uppercase tracking-wider">Muestra Analizada</div>
-                    <div class="text-3xl sm:text-4xl font-extrabold text-white mt-1">52 <span class="text-base font-normal text-slate-300">respuestas</span></div>
-                    <div class="text-xs text-teal-300 mt-1.5 flex items-center gap-1 font-medium">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
-                        <span>Récord histórico de participación</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 6 KPI Summary Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3.5 mt-8">
-                <!-- KPI 1 -->
-                <div class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition">
-                    <span class="text-xs font-medium text-slate-300 block">Muestra Total</span>
-                    <div class="text-2xl font-bold text-white mt-1">52 <span class="text-xs font-normal text-slate-400">alumnos</span></div>
-                    <span class="inline-block mt-2 text-[11px] font-medium px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">Récord histórico</span>
-                </div>
-                <!-- KPI 2 -->
-                <div class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition">
-                    <span class="text-xs font-medium text-slate-300 block">Satisfacción Materia</span>
-                    <div class="text-2xl font-bold text-white mt-1">9,31 <span class="text-xs font-normal text-slate-400">/ 10</span></div>
-                    <span class="inline-block mt-2 text-[11px] font-medium px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">+0,39 vs 2C.2024</span>
-                </div>
-                <!-- KPI 3 -->
-                <div class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition">
-                    <span class="text-xs font-medium text-slate-300 block">Satisfacción TP</span>
-                    <div class="text-2xl font-bold text-white mt-1">9,54 <span class="text-xs font-normal text-slate-400">/ 10</span></div>
-                    <span class="inline-block mt-2 text-[11px] font-medium px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">Piso de 7 en cohorte</span>
-                </div>
-                <!-- KPI 4 -->
-                <div class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition">
-                    <span class="text-xs font-medium text-slate-300 block">Satisfacción Docentes</span>
-                    <div class="text-2xl font-bold text-white mt-1">9,56 <span class="text-xs font-normal text-slate-400">/ 10</span></div>
-                    <span class="inline-block mt-2 text-[11px] font-medium px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">41/52 notas de 10</span>
-                </div>
-                <!-- KPI 5 -->
-                <div class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition">
-                    <span class="text-xs font-medium text-slate-300 block">Aporte Tecnológico</span>
-                    <div class="text-2xl font-bold text-white mt-1">9,69 <span class="text-xs font-normal text-slate-400">/ 10</span></div>
-                    <span class="inline-block mt-2 text-[11px] font-medium px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">45/52 notas de 10</span>
-                </div>
-                <!-- KPI 6 -->
-                <div class="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition">
-                    <span class="text-xs font-medium text-slate-300 block">Uso de Herramientas IA</span>
-                    <div class="text-2xl font-bold text-white mt-1">8,81 <span class="text-xs font-normal text-slate-400">/ 10</span></div>
-                    <span class="inline-block mt-2 text-[11px] font-medium px-2 py-0.5 rounded bg-amber-500/20 text-amber-300">+1,81 vs 2C.2025</span>
-                </div>
-            </div>
+  <main class="max-w-7xl mx-auto px-6 py-8 space-y-12">
+    <!-- KPIs principales -->
+    <section>
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Satisfacción Materia</p>
+          <p class="text-3xl font-bold text-slate-900 mt-1">9,33</p>
+          <p class="text-xs text-emerald-600 font-medium mt-1">Récord histórico (+0,41 vs 2024)</p>
         </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Satisfacción TP</p>
+          <p class="text-3xl font-bold text-slate-900 mt-1">9,56</p>
+          <p class="text-xs text-emerald-600 font-medium mt-1">Empate en récord (piso 7/10)</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Docentes</p>
+          <p class="text-3xl font-bold text-slate-900 mt-1">9,58</p>
+          <p class="text-xs text-emerald-600 font-medium mt-1">44 notas de 10 sobre 55</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Aporte Tecnológico</p>
+          <p class="text-3xl font-bold text-slate-900 mt-1">9,71</p>
+          <p class="text-xs text-blue-600 font-medium mt-1">48 notas de 10 sobre 55</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 col-span-2 lg:col-span-1">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Uso de IA</p>
+          <p class="text-3xl font-bold text-indigo-700 mt-1">8,75</p>
+          <p class="text-xs text-indigo-600 font-medium mt-1">+1,75 pts vs 2C.2025 (7,00)</p>
+        </div>
+      </div>
     </section>
 
-    <!-- CONTENIDO PRINCIPAL -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+    <!-- Sección 1: Análisis 2C.2026 -->
+    <section class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">1. Análisis del Cuatrimestre Actual (2C.2026 · n = 55)</h2>
+        <p class="text-slate-600 text-sm mt-1">Promedios en escala 1 a 10 y distribución del perfil de cursada.</p>
+      </div>
 
-        <!-- ========================================================= -->
-        <!-- SECCIÓN 1: ANÁLISIS DEL CUATRIMESTRE ACTUAL (2C.2026)     -->
-        <!-- ========================================================= -->
-        <section id="resumen-actual" class="scroll-mt-24 space-y-8">
-            <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Sección 01</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Análisis del Cuatrimestre Actual (2C.2026)</h2>
-                </div>
-                <p class="text-sm text-slate-500">Muestra consolidada: <strong>52 estudiantes</strong> · Escala 1 a 10</p>
-            </div>
-
-            <!-- Grid: Gráfico Horizontal de 14 dimensiones + Perfil de Cohorte -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Gráfico de Barras Horizontales (7 cols) -->
-                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm break-inside-avoid">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900">Evaluación Cuantitativa por Dimensión</h3>
-                            <p class="text-xs text-slate-500">Promedios generales sobre 52 respuestas (ordenados de mayor a menor)</p>
-                        </div>
-                        <div class="flex items-center gap-3 text-xs">
-                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>Satisfacción / Aporte</span>
-                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>Esfuerzo / Dificultad / IA</span>
-                        </div>
-                    </div>
-                    <div class="chart-container h-[470px]">
-                        <canvas id="currentDimensionsChart"></canvas>
-                    </div>
-                </div>
-
-                <!-- Perfil de Cohorte y Modalidad (5 cols) -->
-                <div class="lg:col-span-5 space-y-5">
-                    <!-- Tarjeta Resumen Carga Académica -->
-                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex items-center justify-between break-inside-avoid">
-                        <div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Carga Académica Simultánea</span>
-                            <div class="text-2xl font-extrabold text-slate-900 mt-1">3,67 <span class="text-sm font-medium text-slate-500">materias en promedio</span></div>
-                            <p class="text-xs text-slate-500 mt-0.5">Moda de cursada: <strong>4 materias</strong> en simultáneo</p>
-                        </div>
-                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                        </div>
-                    </div>
-
-                    <!-- Grid 2x2 de Gráficos Donut -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <!-- Donut 1: Base Previa -->
-                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm break-inside-avoid">
-                            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide mb-2">Base Programación Previa</h4>
-                            <div class="chart-container h-32">
-                                <canvas id="donutBaseChart"></canvas>
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-2 text-center"><strong>94,2% Sí</strong> (49/52) · 5,8% No (3/52)</p>
-                        </div>
-
-                        <!-- Donut 2: Experiencia Laboral -->
-                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm break-inside-avoid">
-                            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide mb-2">Experiencia Laboral IT</h4>
-                            <div class="chart-container h-32">
-                                <canvas id="donutWorkChart"></canvas>
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-2 text-center"><strong>50% Con exp.</strong> (14 FT, 10 PT, 2 s/e) · 50% Sin</p>
-                        </div>
-
-                        <!-- Donut 3: Aporte TP Individual -->
-                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm break-inside-avoid">
-                            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide mb-2">Aporte TP Individual</h4>
-                            <div class="chart-container h-32">
-                                <canvas id="donutTpIndChart"></canvas>
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-2 text-center"><strong>82,7% Ayudó</strong> al grupal (43/52)</p>
-                        </div>
-
-                        <!-- Donut 4: Modalidad -->
-                        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm break-inside-avoid">
-                            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wide mb-2">Preferencia Modalidad</h4>
-                            <div class="chart-container h-32">
-                                <canvas id="donutModalityChart"></canvas>
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-2 text-center"><strong>59,6% Virtual</strong> (31) · 40,4% Híbrida (21)</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Síntesis Cualitativa: Fortalezas vs Puntos de Mejora -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 break-inside-avoid">
-                <!-- Fortalezas -->
-                <div class="bg-white rounded-2xl border border-teal-200/80 p-6 shadow-sm">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-9 h-9 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900">Fortalezas Más Valoradas</h3>
-                    </div>
-                    <ul class="space-y-3 text-sm text-slate-700">
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-2 shrink-0"></span>
-                            <span><strong>Temática tipo Discord (9,48/10):</strong> Plataforma intuitiva y motivadora (mensajería en tiempo real, canales y voz) que facilita visualizar flujos de usuario complejos.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-2 shrink-0"></span>
-                            <span><strong>Salto cualitativo profesional:</strong> Construcción y despliegue de una arquitectura distribuida real (microservicios, colas, cloud) frente a enfoques más teóricos de materias previas.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-2 shrink-0"></span>
-                            <span><strong>Checkpoints semanales con correctores (9,56/10):</strong> Seguimiento cercano que garantiza comprensión técnica real más allá del código asistido por IA.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-teal-500 mt-2 shrink-0"></span>
-                            <span><strong>Repositorio de clases grabadas en YouTube:</strong> Respaldo clave para compatibilizar la cursada con el trabajo (50% de la cohorte) o superposiciones horarias.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Puntos de Mejora -->
-                <div class="bg-white rounded-2xl border border-amber-200/80 p-6 shadow-sm">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900">Oportunidades de Mejora Detectadas</h3>
-                    </div>
-                    <ul class="space-y-3 text-sm text-slate-700">
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
-                            <span><strong>Consignas demasiado prescriptivas frente a la IA:</strong> Los agentes actuales implementan rápido historias muy detalladas; se pide mayor foco en análisis funcional y diseño propio.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
-                            <span><strong>Ambigüedad puntual cliente vs. backoffice:</strong> Necesidad de delimitar con mayor claridad qué funcionalidades corresponden al usuario final y cuáles a administración.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
-                            <span><strong>Falta de guía inicial de arquitectura y SDD:</strong> Quienes no tienen experiencia laboral piden pautas de estructura de carpetas/repositorios y flujos con agentes.</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 shrink-0"></span>
-                            <span><strong>Equidad grupal y charlas adicionales:</strong> Evaluar con mayor detalle el aporte individual en equipos desbalanceados y mejorar la asistencia a clases especiales.</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECCIÓN 2: COMPARATIVA HISTÓRICA (2C.2024 – 2C.2026)      -->
-        <!-- ========================================================= -->
-        <section id="comparativa-historica" class="scroll-mt-24 space-y-8">
-            <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Sección 02</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Comparativa Histórica (2C.2024 – 2C.2026)</h2>
-                </div>
-                <p class="text-sm text-slate-500">Serie longitudinal de <strong>5 cuatrimestres consecutivos</strong></p>
-            </div>
-
-            <!-- Gráfico de Líneas Interactivo -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm break-inside-avoid">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-900">Evolución de Indicadores Clave</h3>
-                        <p class="text-xs text-slate-500">Seleccioná o desactivá series para comparar tendencias entre ediciones</p>
-                    </div>
-                    <!-- Checkboxes Interactivos -->
-                    <div id="historicalToggles" class="flex flex-wrap items-center gap-2 no-print">
-                        <!-- Generados por JS -->
-                    </div>
-                </div>
-                <div class="chart-container h-[360px]">
-                    <canvas id="historicalTrendChart"></canvas>
-                </div>
-            </div>
-
-            <!-- Timeline de 3 Etapas Evolutivas -->
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 break-inside-avoid">
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-slate-400"></div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Etapa 1 · 2C.2024 – 1C.2025</span>
-                    <h4 class="text-base font-bold text-slate-900 mt-1 mb-2">Calibración de Consignas y Criterios</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Tras un buen inicio en 2C.2024 (8,92), el <strong>1C.2025</strong> registró el piso histórico en satisfacción con el TP (<strong>7,65</strong>) debido a inconsistencias en enunciados generados con IA y criterios dispares entre correctores.
-                    </p>
-                </div>
-
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-blue-600"></div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Etapa 2 · 2C.2025 – 1C.2026</span>
-                    <h4 class="text-base font-bold text-slate-900 mt-1 mb-2">Madurez Operativa y Estandarización</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        La incorporación del <strong>TP individual</strong> como nivelador previo, la limpieza de consignas y la migración pragmática a AWS/PaaS elevaron la satisfacción con el TP por encima de <strong>9,5 puntos</strong>.
-                    </p>
-                </div>
-
-                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-full h-1 bg-teal-600"></div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-teal-600">Etapa 3 · 2C.2026</span>
-                    <h4 class="text-base font-bold text-slate-900 mt-1 mb-2">Transformación Agéntica</h4>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        La irrupción de <strong>Claude Code, Codex y Gemini</strong> llevó el uso de IA a <strong>8,81</strong> (+1,81 pts en un año). El cuello de botella pasó de codificar a <strong>especificar, diseñar arquitectura y auditar seguridad</strong>.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Tabla Comparativa Completa (12 métricas x 5 cuatrimestres) -->
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden break-inside-avoid">
-                <div class="px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <h3 class="text-base font-bold text-slate-900">Tabla Comparativa Histórica Completa (Promedios 1–10)</h3>
-                    <span class="text-xs text-slate-500">Variación calculada entre primera y última medición disponible</span>
-                </div>
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-sm">
-                        <thead>
-                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-600">
-                                <th class="py-3.5 px-4">Indicador Evaluado</th>
-                                <th class="py-3.5 px-3 text-center">2C.2024</th>
-                                <th class="py-3.5 px-3 text-center">1C.2025</th>
-                                <th class="py-3.5 px-3 text-center">2C.2025</th>
-                                <th class="py-3.5 px-3 text-center">1C.2026</th>
-                                <th class="py-3.5 px-3 text-center bg-blue-50/70 text-blue-900 font-bold">2C.2026 (n=52)</th>
-                                <th class="py-3.5 px-4 text-right">Evolución</th>
-                            </tr>
-                        </thead>
-                        <tbody id="historicalTableBody" class="divide-y divide-slate-100">
-                            <!-- Generado dinámicamente por JS -->
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECCIÓN 3: ECOSISTEMA TECNOLÓGICO & ADOPCIÓN DE IA        -->
-        <!-- ========================================================= -->
-        <section id="stack-ia" class="scroll-mt-24 space-y-8">
-            <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Sección 03</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Ecosistema Tecnológico & Adopción de IA</h2>
-                </div>
-                <p class="text-sm text-slate-500">Frecuencia de uso declarada sobre <strong>52 respuestas (2C.2026)</strong></p>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm break-inside-avoid">
-                <!-- Pestañas de Categorías -->
-                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-6">
-                    <div class="flex flex-wrap gap-2 no-print" id="stackTabs">
-                        <button data-category="ia" class="stack-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition cursor-pointer">
-                            Herramientas de IA
-                        </button>
-                        <button data-category="backend" class="stack-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-                            Lenguajes Backend
-                        </button>
-                        <button data-category="data" class="stack-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-                            Datos & Mensajería
-                        </button>
-                        <button data-category="infra" class="stack-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-                            Infraestructura / Cloud
-                        </button>
-                        <button data-category="frontend" class="stack-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-                            Frontend & Mobile
-                        </button>
-                    </div>
-                    <div class="text-xs text-slate-500" id="stackCategorySubtitle">
-                        Adopción promedio: <strong>8,81 / 10</strong> (35 de 52 alumnos puntuaron 9 o 10)
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-8">
-                        <div class="chart-container h-[320px]">
-                            <canvas id="techStackChart"></canvas>
-                        </div>
-                    </div>
-                    <div class="lg:col-span-4 bg-slate-50 rounded-xl border border-slate-200/80 p-5 space-y-3" id="stackInsightsBox">
-                        <!-- Contenido dinámico según categoría -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- SECCIÓN 4: HOJA DE RUTA 2027                              -->
-        <!-- ========================================================= -->
-        <section id="hoja-ruta-2027" class="scroll-mt-24 space-y-8">
-            <div class="border-b border-slate-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Sección 04</span>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Hoja de Ruta 2027 — Potenciales Cambios</h2>
-                </div>
-
-                <!-- Filtro por Impacto / Área -->
-                <div class="flex flex-wrap items-center gap-2 no-print" id="roadmapFilters">
-                    <button data-filter="all" class="roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white transition cursor-pointer">
-                        Todas (6)
-                    </button>
-                    <button data-filter="pedagogia" class="roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">
-                        Pedagogía & TP
-                    </button>
-                    <button data-filter="tecnica" class="roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">
-                        Contenidos Técnicos
-                    </button>
-                    <button data-filter="gestion" class="roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer">
-                        Gestión & Equipo
-                    </button>
-                </div>
-            </div>
-
-            <!-- Grid de 6 Propuestas Accionables -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="roadmapCardsGrid">
-                <!-- Propuesta 1 -->
-                <article data-category="pedagogia" class="roadmap-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between break-inside-avoid">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700">Pedagogía & TP · Alta Prioridad</span>
-                            <span class="text-xs font-bold text-slate-400">#01</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Evolucionar el TP Grupal hacia "Product Discovery y Especificación"</h3>
-                        <p class="text-sm text-slate-600 mb-4">
-                            <strong>Diagnóstico:</strong> Con agentes autónomos capaces de implementar historias detalladas rápidamente, las consignas excesivamente prescriptivas reducen el espacio de análisis funcional y diseño propio.
-                        </p>
-                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 text-xs text-slate-700 space-y-1.5">
-                            <div class="font-semibold text-slate-900">Acción propuesta:</div>
-                            <p>• Entregar épicas de negocio y requisitos no funcionales (latencia, disponibilidad, observabilidad, seguridad), explicitando la frontera entre <strong>cliente final y backoffice</strong>.</p>
-                            <p>• Dedicar las <strong>primeras 2 semanas</strong> a que cada grupo releve, negocie y redacte sus propias historias de usuario y contratos de API con su corrector.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Propuesta 2 -->
-                <article data-category="tecnica" class="roadmap-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between break-inside-avoid">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-50 text-teal-700">Contenidos Técnicos · Alta Prioridad</span>
-                            <span class="text-xs font-bold text-slate-400">#02</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Taller Inicial de "Arquitectura de Repositorios y Spec-Driven Development (SDD)"</h3>
-                        <p class="text-sm text-slate-600 mb-4">
-                            <strong>Diagnóstico:</strong> El 50% de la cohorte sin experiencia laboral pide guías sobre cómo organizar carpetas y servicios, mientras el uso masivo de IA exige disciplina metodológica.
-                        </p>
-                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 text-xs text-slate-700 space-y-1.5">
-                            <div class="font-semibold text-slate-900">Acción propuesta:</div>
-                            <p>• Dictar en las semanas 1–2 un módulo práctico sobre <strong>anatomía de proyectos distribuidos</strong> (monorepo vs. multi-repo, estructura de carpetas, CI/CD).</p>
-                            <p>• Enseñar <strong>flujos SDD</strong>: especificación previa, generación controlada con agentes, tests automatizados y revisión cruzada de Pull Requests.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Propuesta 3 -->
-                <article data-category="tecnica" class="roadmap-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between break-inside-avoid">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-teal-50 text-teal-700">Contenidos Técnicos · Media-Alta</span>
-                            <span class="text-xs font-bold text-slate-400">#03</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Módulo de Seguridad Aplicada y Observabilidad</h3>
-                        <p class="text-sm text-slate-600 mb-4">
-                            <strong>Diagnóstico:</strong> El código generado aceleradamente por agentes introduce riesgos de seguridad detectados por los propios alumnos, sumado al pedido de material práctico sobre métricas.
-                        </p>
-                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 text-xs text-slate-700 space-y-1.5">
-                            <div class="font-semibold text-slate-900">Acción propuesta:</div>
-                            <p>• Integrar una clase aplicada de <strong>Seguridad en Microservicios y Código Asistido por IA</strong> (auth entre servicios, gestión de secretos, validación de entradas y auditoría de vulnerabilidades LLM).</p>
-                            <p>• Incorporar nociones prácticas de <strong>métricas y monitoreo</strong> (Prometheus, healthchecks y logs estructurados).</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Propuesta 4 -->
-                <article data-category="pedagogia" class="roadmap-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between break-inside-avoid">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700">Pedagogía & TP · Media-Alta</span>
-                            <span class="text-xs font-bold text-slate-400">#04</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Formalizar la Evaluación Individual dentro del TP Grupal</h3>
-                        <p class="text-sm text-slate-600 mb-4">
-                            <strong>Diagnóstico:</strong> Aunque el promedio de dedicación grupal cerró en 8,33, persisten casos aislados de reparto desigual (notas de 2 y 4) que afectan a los integrantes más comprometidos.
-                        </p>
-                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 text-xs text-slate-700 space-y-1.5">
-                            <div class="font-semibold text-slate-900">Acción propuesta:</div>
-                            <p>• Establecer una <strong>rúbrica individual explícita</strong> en los checkpoints semanales basada en trazabilidad de PRs/commits.</p>
-                            <p>• Implementar <strong>preguntas técnicas rotativas</strong> en las demos (defensa de arquitectura, infra o frontend) y una breve instancia confidencial de <em>peer review</em>.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Propuesta 5 -->
-                <article data-category="gestion" class="roadmap-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between break-inside-avoid">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700">Gestión & Modalidad · Media</span>
-                            <span class="text-xs font-bold text-slate-400">#05</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Esquema de "Presencialidad Híbrida Estratégica" y Charla de Carrera</h3>
-                        <p class="text-sm text-slate-600 mb-4">
-                            <strong>Diagnóstico:</strong> El 59,6% necesita mantener las clases técnicas virtuales y grabadas, pero el 40,4% reclama instancias presenciales para networking y orientación laboral al cierre de la carrera.
-                        </p>
-                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 text-xs text-slate-700 space-y-1.5">
-                            <div class="font-semibold text-slate-900">Acción propuesta:</div>
-                            <p>• Mantener <strong>100% virtuales y grabadas</strong> las clases técnicas de implementación y cloud.</p>
-                            <p>• Sumar <strong>2 a 3 encuentros presenciales clave</strong>: Kick-off y armado de equipos (Semana 1), sesión de <strong>Inserción Profesional y Entrevistas</strong>, y Demo Day final.</p>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Propuesta 6 -->
-                <article data-category="gestion" class="roadmap-card bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between break-inside-avoid">
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-3">
-                            <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700">Gestión & Equipo · Acción Inmediata</span>
-                            <span class="text-xs font-bold text-slate-400">#06</span>
-                        </div>
-                        <h3 class="text-lg font-bold text-slate-900 mb-2">Incorporación de Nuevos Ayudantes / Correctores</h3>
-                        <p class="text-sm text-slate-600 mb-3">
-                            <strong>Diagnóstico:</strong> Para sostener el seguimiento semanal personalizado (9,56/10) ante el crecimiento de matrícula, se relevó interés explícito de <strong>5 ex-alumnos</strong> con datos de contacto:
-                        </p>
-                        <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100 text-xs text-slate-700 space-y-2">
-                            <div class="flex flex-wrap justify-between gap-1 border-b border-slate-200/70 pb-1.5">
-                                <span class="font-semibold text-slate-900">Facundo Madotta</span>
-                                <span class="text-slate-600 font-mono">fmadotta@fi.uba.ar · 1122346693</span>
-                            </div>
-                            <div class="flex flex-wrap justify-between gap-1 border-b border-slate-200/70 pb-1.5">
-                                <span class="font-semibold text-slate-900">Alfonso Pili</span>
-                                <span class="text-slate-600 font-mono">apili@fi.uba.ar</span>
-                            </div>
-                            <div class="flex flex-wrap justify-between gap-1 border-b border-slate-200/70 pb-1.5">
-                                <span class="font-semibold text-slate-900">Nicolás Zanardo</span>
-                                <span class="text-slate-600 font-mono">Tel: 1130224089</span>
-                            </div>
-                            <div class="flex flex-wrap justify-between gap-1 border-b border-slate-200/70 pb-1.5">
-                                <span class="font-semibold text-slate-900">Agustina Thames Alderete</span>
-                                <span class="text-slate-600 font-mono">athames@fi.uba.ar · +541141783005</span>
-                            </div>
-                            <div class="flex flex-wrap justify-between gap-1">
-                                <span class="font-semibold text-slate-900">Mora Lema</span>
-                                <span class="text-slate-600 font-mono">molema@fi.uba.ar <em class="text-slate-500">(conf. 1C/2C 2027)</em></span>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-16 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-            <div>
-                <strong class="text-slate-700">Ingeniería del Software II (TA049 | 9521 | 7510)</strong> · Facultad de Ingeniería, Universidad de Buenos Aires (FIUBA)
-            </div>
-            <div>
-                Datos consolidados de Encuestas de Fin de Curso (2C.2024 – 2C.2026) · Generado en Diciembre 2026
-            </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+          <h3 class="text-base font-semibold text-slate-800 mb-4">Todas las dimensiones evaluadas</h3>
+          <div class="h-96">
+            <canvas id="metricsBarChart"></canvas>
+          </div>
         </div>
-    </footer>
 
-    <!-- Lógica de Gráficos e Interactividad -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Configuración global de Chart.js
-            Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
-            Chart.defaults.color = '#475569';
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between space-y-6">
+          <h3 class="text-base font-semibold text-slate-800">Perfil de la cohorte (n = 55)</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="text-center">
+              <div class="h-32"><canvas id="donutBase"></canvas></div>
+              <p class="text-xs font-semibold text-slate-700 mt-2">Buena base previa</p>
+              <p class="text-xs text-slate-500">94,5% (52/55)</p>
+            </div>
+            <div class="text-center">
+              <div class="h-32"><canvas id="donutWork"></canvas></div>
+              <p class="text-xs font-semibold text-slate-700 mt-2">Experiencia laboral</p>
+              <p class="text-xs text-slate-500">54,5% (30/55)</p>
+            </div>
+            <div class="text-center">
+              <div class="h-32"><canvas id="donutInd"></canvas></div>
+              <p class="text-xs font-semibold text-slate-700 mt-2">Aporte TP individual</p>
+              <p class="text-xs text-slate-500">81,8% (45/55)</p>
+            </div>
+            <div class="text-center">
+              <div class="h-32"><canvas id="donutPres"></canvas></div>
+              <p class="text-xs font-semibold text-slate-700 mt-2">Pide presencialidad</p>
+              <p class="text-xs text-slate-500">41,8% (23/55)</p>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 border-t border-slate-100 pt-3">
+            Carga promedio cursada en simultáneo: <span class="font-semibold text-slate-700">3,65 materias</span> (moda: 4).
+          </p>
+        </div>
+      </div>
+    </section>
 
-            // ---------------------------------------------------------
-            // 1. GRÁFICO DE BARRAS HORIZONTALES (14 DIMENSIONES 2C.2026)
-            // ---------------------------------------------------------
-            const dimensionsData = [
-                { label: 'Aporte de tecnologías a formación', value: 9.69, type: 'satisfaction' },
-                { label: 'Satisfacción con los docentes', value: 9.56, type: 'satisfaction' },
-                { label: 'Satisfacción general con el TP', value: 9.54, type: 'satisfaction' },
-                { label: 'Gusto por la temática (tipo Discord)', value: 9.48, type: 'satisfaction' },
-                { label: 'Fijación de conocimientos con el TP', value: 9.33, type: 'satisfaction' },
-                { label: 'Satisfacción general con la materia', value: 9.31, type: 'satisfaction' },
-                { label: 'Satisfacción con los temas tratados', value: 8.92, type: 'satisfaction' },
-                { label: 'Uso de herramientas de IA', value: 8.81, type: 'effort' },
-                { label: 'Satisfacción con dictado de clases', value: 8.50, type: 'satisfaction' },
-                { label: 'Dedicación personal al TP', value: 8.42, type: 'effort' },
-                { label: 'Dedicación de compañeros de equipo', value: 8.33, type: 'effort' },
-                { label: 'Carga de trabajo del TP', value: 8.15, type: 'effort' },
-                { label: 'Dificultad del TP grupal', value: 7.56, type: 'effort' },
-                { label: 'Dificultad del TP individual', value: 5.56, type: 'effort' }
-            ];
+    <!-- Sección 2: Comparativa Histórica -->
+    <section class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">2. Comparativa Histórica (2C.2024 – 2C.2026)</h2>
+        <p class="text-slate-600 text-sm mt-1">Evolución longitudinal a lo largo de cinco ediciones consecutivas.</p>
+      </div>
 
-            const ctxDimensions = document.getElementById('currentDimensionsChart').getContext('2d');
-            new Chart(ctxDimensions, {
-                type: 'bar',
-                data: {
-                    labels: dimensionsData.map(d => d.label),
-                    datasets: [{
-                        label: 'Promedio 2C.2026 (n=52)',
-                        data: dimensionsData.map(d => d.value),
-                        backgroundColor: dimensionsData.map(d => d.type === 'satisfaction' ? '#2563EB' : '#0D9488'),
-                        borderRadius: 6,
-                        barPercentage: 0.72
-                    }]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#0F172A',
-                            padding: 10,
-                            cornerRadius: 8,
-                            callbacks: {
-                                label: (ctx) => ` Promedio: ${ctx.parsed.x.toFixed(2).replace('.', ',')} / 10`
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            min: 0,
-                            max: 10,
-                            grid: { color: '#F1F5F9' },
-                            ticks: { stepSize: 2 }
-                        },
-                        y: {
-                            grid: { display: false },
-                            ticks: {
-                                font: { size: 11, weight: '500' },
-                                color: '#1E293B'
-                            }
-                        }
-                    }
-                }
-            });
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <div class="h-80">
+          <canvas id="historyLineChart"></canvas>
+        </div>
+      </div>
 
-            // ---------------------------------------------------------
-            // 2. GRÁFICOS DONUT DE PERFIL DE COHORTE (n=52)
-            // ---------------------------------------------------------
-            const createDonut = (canvasId, labels, data, colors) => {
-                const ctx = document.getElementById(canvasId).getContext('2d');
-                new Chart(ctx, {
-                    type: 'doughnut',
-                    data: {
-                        labels,
-                        datasets: [{
-                            data,
-                            backgroundColor: colors,
-                            borderWidth: 2,
-                            borderColor: '#FFFFFF',
-                            hoverOffset: 4
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        cutout: '66%',
-                        plugins: {
-                            legend: { display: false },
-                            tooltip: {
-                                backgroundColor: '#0F172A',
-                                padding: 8,
-                                cornerRadius: 6,
-                                callbacks: {
-                                    label: (ctx) => {
-                                        const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
-                                        const pct = ((ctx.parsed / total) * 100).toFixed(1).replace('.', ',');
-                                        return ` ${ctx.label}: ${ctx.parsed} (${pct}%)`;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-            };
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-100 text-slate-700 text-xs uppercase">
+            <tr>
+              <th class="px-4 py-3">Indicador</th>
+              <th class="px-4 py-3 text-center">2C.2024</th>
+              <th class="px-4 py-3 text-center">1C.2025</th>
+              <th class="px-4 py-3 text-center">2C.2025</th>
+              <th class="px-4 py-3 text-center">1C.2026</th>
+              <th class="px-4 py-3 text-center bg-blue-50 text-blue-900">2C.2026 (n=55)</th>
+              <th class="px-4 py-3 text-center">Delta (24→26)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="px-4 py-2.5 font-medium">Satisfacción general materia</td><td class="text-center">8,92</td><td class="text-center">8,39</td><td class="text-center">8,56</td><td class="text-center">9,22</td><td class="text-center font-bold bg-blue-50/50">9,33</td><td class="text-center text-emerald-600 font-semibold">+0,41</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Satisfacción general TP</td><td class="text-center">9,23</td><td class="text-center">7,65</td><td class="text-center">9,11</td><td class="text-center">9,56</td><td class="text-center font-bold bg-blue-50/50">9,56</td><td class="text-center text-emerald-600 font-semibold">+0,33</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Satisfacción docentes</td><td class="text-center">9,38</td><td class="text-center">8,91</td><td class="text-center">9,11</td><td class="text-center">9,11</td><td class="text-center font-bold bg-blue-50/50">9,58</td><td class="text-center text-emerald-600 font-semibold">+0,20</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Aporte de tecnologías</td><td class="text-center">9,46</td><td class="text-center">9,52</td><td class="text-center">9,78</td><td class="text-center">10,00</td><td class="text-center font-bold bg-blue-50/50">9,71</td><td class="text-center text-emerald-600 font-semibold">+0,25</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Fijación de conocimientos</td><td class="text-center">9,38</td><td class="text-center">9,17</td><td class="text-center">9,22</td><td class="text-center">9,22</td><td class="text-center font-bold bg-blue-50/50">9,36</td><td class="text-center text-slate-600">-0,02</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Temas tratados</td><td class="text-center">8,69</td><td class="text-center">8,70</td><td class="text-center">8,78</td><td class="text-center">8,89</td><td class="text-center font-bold bg-blue-50/50">8,95</td><td class="text-center text-emerald-600 font-semibold">+0,26</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Dictado de clases</td><td class="text-center">8,31</td><td class="text-center">8,13</td><td class="text-center">8,78</td><td class="text-center">7,44</td><td class="text-center font-bold bg-blue-50/50">8,36</td><td class="text-center text-emerald-600 font-semibold">+0,05</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Dificultad TP</td><td class="text-center">7,15</td><td class="text-center">6,91</td><td class="text-center">7,89</td><td class="text-center">7,67</td><td class="text-center font-bold bg-blue-50/50">7,53</td><td class="text-center text-slate-600">+0,38</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Carga de trabajo TP</td><td class="text-center">7,69</td><td class="text-center">8,13</td><td class="text-center">8,33</td><td class="text-center">8,22</td><td class="text-center font-bold bg-blue-50/50">8,13</td><td class="text-center text-slate-600">+0,44</td></tr>
+            <tr><td class="px-4 py-2.5 font-medium">Uso de herramientas de IA</td><td class="text-center text-slate-400">N/A</td><td class="text-center text-slate-400">N/A</td><td class="text-center">7,00</td><td class="text-center">8,00</td><td class="text-center font-bold bg-blue-50/50">8,75</td><td class="text-center text-indigo-600 font-semibold">+1,75 (vs 25)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-            createDonut('donutBaseChart', ['Sí (Buena base)', 'No'], [49, 3], ['#2563EB', '#E2E8F0']);
-            createDonut('donutWorkChart', ['Con experiencia IT', 'Sin experiencia previa'], [26, 26], ['#0D9488', '#CBD5E1']);
-            createDonut('donutTpIndChart', ['Aportó al grupal', 'No aportó significativamente'], [43, 9], ['#2563EB', '#E2E8F0']);
-            createDonut('donutModalityChart', ['Virtual con grabaciones', 'Sumar presencialidad'], [31, 21], ['#1E3A8A', '#0D9488']);
+    <!-- Sección 3: Ecosistema Tech & IA -->
+    <section class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">3. Ecosistema Tecnológico y Adopción de IA</h2>
+          <p class="text-slate-600 text-sm mt-1">Cantidad de menciones sobre las 55 respuestas del 2C.2026.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 no-print" id="stackTabs">
+          <button data-tab="ia" class="tab-btn tab-active px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 transition">Herramientas IA</button>
+          <button data-tab="backend" class="tab-btn bg-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 transition">Backend</button>
+          <button data-tab="datos" class="tab-btn bg-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 transition">Datos & Colas</button>
+          <button data-tab="infra" class="tab-btn bg-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 transition">Infraestructura</button>
+          <button data-tab="front" class="tab-btn bg-white px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 transition">Frontend / Mobile</button>
+        </div>
+      </div>
 
-            // ---------------------------------------------------------
-            // 3. GRÁFICO DE LÍNEAS HISTÓRICO (2C.2024 – 2C.2026)
-            // ---------------------------------------------------------
-            const historicalLabels = ['2C.2024', '1C.2025', '2C.2025', '1C.2026', '2C.2026 (n=52)'];
-            const historicalSeries = [
-                {
-                    id: 'materia',
-                    label: 'Satisfacción Materia',
-                    data: [8.92, 8.39, 8.56, 9.22, 9.31],
-                    color: '#2563EB',
-                    visible: true
-                },
-                {
-                    id: 'tp',
-                    label: 'Satisfacción TP',
-                    data: [9.23, 7.65, 9.11, 9.56, 9.54],
-                    color: '#0D9488',
-                    visible: true
-                },
-                {
-                    id: 'docentes',
-                    label: 'Satisfacción Docentes',
-                    data: [9.38, 8.91, 9.11, 9.11, 9.56],
-                    color: '#6366F1',
-                    visible: true
-                },
-                {
-                    id: 'tecnologias',
-                    label: 'Aporte Tecnologías',
-                    data: [9.46, 9.52, 9.78, 10.00, 9.69],
-                    color: '#0EA5E9',
-                    visible: false
-                },
-                {
-                    id: 'clases',
-                    label: 'Dictado de Clases',
-                    data: [8.31, 8.13, 8.78, 7.44, 8.50],
-                    color: '#F59E0B',
-                    visible: true
-                },
-                {
-                    id: 'ia',
-                    label: 'Uso de IA',
-                    data: [null, null, 7.00, 8.00, 8.81],
-                    color: '#EC4899',
-                    visible: true
-                }
-            ];
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200">
+        <div class="h-72">
+          <canvas id="stackChart"></canvas>
+        </div>
+      </div>
+    </section>
 
-            const ctxHist = document.getElementById('historicalTrendChart').getContext('2d');
-            const historicalChart = new Chart(ctxHist, {
-                type: 'line',
-                data: {
-                    labels: historicalLabels,
-                    datasets: historicalSeries.map(s => ({
-                        label: s.label,
-                        data: s.data,
-                        borderColor: s.color,
-                        backgroundColor: s.color,
-                        borderWidth: 2.5,
-                        pointRadius: 4.5,
-                        pointHoverRadius: 6.5,
-                        tension: 0.25,
-                        hidden: !s.visible,
-                        spanGaps: false
-                    }))
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: {
-                        mode: 'index',
-                        intersect: false
-                    },
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#0F172A',
-                            padding: 12,
-                            cornerRadius: 8,
-                            callbacks: {
-                                label: (ctx) => {
-                                    if (ctx.parsed.y === null) return ` ${ctx.dataset.label}: Sin dato`;
-                                    return ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2).replace('.', ',')}`;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            min: 6.5,
-                            max: 10.2,
-                            grid: { color: '#F1F5F9' },
-                            ticks: { stepSize: 0.5 }
-                        },
-                        x: {
-                            grid: { display: false },
-                            ticks: { font: { weight: '600' }, color: '#1E293B' }
-                        }
-                    }
-                }
-            });
+    <!-- Sección 4: Hoja de Ruta 2027 -->
+    <section class="space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-slate-900">4. Hoja de Ruta y Potenciales Cambios para 2027</h2>
+        <p class="text-slate-600 text-sm mt-1">Seis líneas de acción surgidas directamente del feedback de las 55 respuestas.</p>
+      </div>
 
-            // Generar botones toggle para el gráfico histórico
-            const togglesContainer = document.getElementById('historicalToggles');
-            historicalSeries.forEach((series, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer ${
-                    series.visible ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
-                }`;
-                btn.innerHTML = `<span class="w-2 h-2 rounded-full" style="background-color:${series.color}"></span><span>${series.label}</span>`;
-                btn.addEventListener('click', () => {
-                    const meta = historicalChart.getDatasetMeta(idx);
-                    const currentlyHidden = meta.hidden === null ? historicalChart.data.datasets[idx].hidden : meta.hidden;
-                    meta.hidden = !currentlyHidden;
-                    historicalChart.update();
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">Pedagogía & TP</span>
+          <h3 class="font-bold text-slate-900 mt-3">Product Discovery y Especificación</h3>
+          <p class="text-sm text-slate-600 mt-2">Entregar épicas de negocio y requisitos no funcionales (con frontera clara cliente/backoffice) para que cada equipo defina sus propias historias antes de usar agentes de IA.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">Contenidos Técnicos</span>
+          <h3 class="font-bold text-slate-900 mt-3">Arquitectura de Repos, AWS y SDD</h3>
+          <p class="text-sm text-slate-600 mt-2">Taller inicial sobre estructura de carpetas, demo práctica de deploy en AWS y patrón de múltiples agentes por repositorio con bitácora compartida.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">Contenidos Técnicos</span>
+          <h3 class="font-bold text-slate-900 mt-3">Seguridad Aplicada y Observabilidad</h3>
+          <p class="text-sm text-slate-600 mt-2">Autenticación entre servicios, gestión de secretos, auditoría de vulnerabilidades en código generado por LLM y métricas básicas (Prometheus/logs).</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full">Pedagogía & TP</span>
+          <h3 class="font-bold text-slate-900 mt-3">Evaluación Individual en Checkpoints</h3>
+          <p class="text-sm text-slate-600 mt-2">Trazabilidad de PRs, defensa técnica rotativa y breve peer review confidencial a mitad y fin de cursada para evitar desbalances internos.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Gestión & Equipo</span>
+          <h3 class="font-bold text-slate-900 mt-3">Híbrido Estratégico y Clases Concisas</h3>
+          <p class="text-sm text-slate-600 mt-2">Mantener virtuales y grabadas las clases técnicas (bloques concretos de 60–90 min), sumando 2–3 encuentros presenciales para Kick-off, charla de Carrera y Demo Day.</p>
+        </div>
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200">
+          <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Gestión & Equipo</span>
+          <h3 class="font-bold text-slate-900 mt-3">6 Postulantes a Docentes</h3>
+          <ul class="text-xs text-slate-600 mt-2 space-y-1">
+            <li>• <strong>Facundo Madotta</strong> — fmadotta@fi.uba.ar</li>
+            <li>• <strong>Alfonso Pili</strong> — apili@fi.uba.ar</li>
+            <li>• <strong>Nicolás Zanardo</strong> — 1130224089</li>
+            <li>• <strong>Agustina Thames Alderete</strong> — athames@fi.uba.ar</li>
+            <li>• <strong>Victor Oliva</strong> — voliva@fi.uba.ar (p. 112748)</li>
+            <li>• <strong>Mora Lema</strong> — molema@fi.uba.ar (2C.2027)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
 
-                    if (!meta.hidden) {
-                        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer bg-slate-900 text-white border-slate-900';
-                    } else {
-                        btn.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border transition cursor-pointer bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
-                    }
-                });
-                togglesContainer.appendChild(btn);
-            });
+  <footer class="border-t border-slate-200 bg-white mt-12">
+    <div class="max-w-7xl mx-auto px-6 py-5 text-xs text-slate-500 flex flex-col sm:flex-row justify-between gap-2">
+      <span>Ingeniería del Software II (TA049) · FIUBA</span>
+      <span>Datos consolidados al 17/12/2026 (n = 55)</span>
+    </div>
+  </footer>
 
-            // ---------------------------------------------------------
-            // 4. TABLA COMPARATIVA HISTÓRICA (12 MÉTRICAS)
-            // ---------------------------------------------------------
-            const tableRows = [
-                { name: 'Satisfacción general con la materia', vals: [8.92, 8.39, 8.56, 9.22, 9.31], delta: '+0,39', positive: true },
-                { name: 'Satisfacción general con el TP', vals: [9.23, 7.65, 9.11, 9.56, 9.54], delta: '+0,31', positive: true },
-                { name: 'Satisfacción con los docentes', vals: [9.38, 8.91, 9.11, 9.11, 9.56], delta: '+0,18', positive: true },
-                { name: 'Aporte de tecnologías a formación', vals: [9.46, 9.52, 9.78, 10.00, 9.69], delta: '+0,23', positive: true },
-                { name: 'Fijación de conocimientos con el TP', vals: [9.38, 9.17, 9.22, 9.22, 9.33], delta: '-0,05', neutral: true },
-                { name: 'Satisfacción con los temas tratados', vals: [8.69, 8.70, 8.78, 8.89, 8.92], delta: '+0,23', positive: true },
-                { name: 'Satisfacción con el dictado de clases', vals: [8.31, 8.13, 8.78, 7.44, 8.50], delta: '+0,19', positive: true },
-                { name: 'Dificultad percibida del TP', vals: [7.15, 6.91, 7.89, 7.67, 7.56], delta: '+0,41', neutral: true },
-                { name: 'Carga de trabajo del TP', vals: [7.69, 8.13, 8.33, 8.22, 8.15], delta: '+0,46', neutral: true },
-                { name: 'Dedicación personal al TP', vals: [8.38, 8.43, 8.33, 8.78, 8.42], delta: '+0,04', neutral: true },
-                { name: 'Dedicación de compañeros', vals: [8.31, 8.30, 7.78, 8.89, 8.33], delta: '+0,02', neutral: true },
-                { name: 'Uso de herramientas de IA', vals: [null, null, 7.00, 8.00, 8.81], delta: '+1,81', positive: true }
-            ];
+  <script>
+    // 1. Barras horizontales 2C.2026
+    new Chart(document.getElementById('metricsBarChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Aporte tecnologías', 'Docentes', 'TP general', 'Temática TP',
+          'Fijación conocimientos', 'Materia general', 'Temas tratados',
+          'Uso de IA', 'Dedicación personal', 'Dictado de clases',
+          'Dedicación compañeros', 'Carga de trabajo TP', 'Dificultad TP grupal',
+          'Dificultad TP individual'
+        ],
+        datasets: [{
+          label: 'Promedio (1–10)',
+          data: [9.71, 9.58, 9.56, 9.51, 9.36, 9.33, 8.95, 8.75, 8.44, 8.36, 8.31, 8.13, 7.53, 5.47],
+          backgroundColor: (ctx) => ctx.dataIndex === 7 ? '#4f46e5' : ctx.dataIndex >= 11 ? '#64748b' : '#1e40af',
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { x: { min: 0, max: 10, grid: { color: '#f1f5f9' } } }
+      }
+    });
 
-            const tbody = document.getElementById('historicalTableBody');
-            tableRows.forEach(r => {
-                const tr = document.createElement('tr');
-                tr.className = 'hover:bg-slate-50/80 transition';
-                const formatVal = (v) => v === null ? '<span class="text-slate-400 text-xs">N/A</span>' : v.toFixed(2).replace('.', ',');
-                const badgeClass = r.positive
-                    ? 'bg-teal-50 text-teal-700 border-teal-200'
-                    : 'bg-slate-100 text-slate-600 border-slate-200';
+    // 2. Donas de perfil
+    const makeDonut = (id, yes, color) => new Chart(document.getElementById(id), {
+      type: 'doughnut',
+      data: {
+        labels: ['Sí', 'No'],
+        datasets: [{ data: [yes, 55 - yes], backgroundColor: [color, '#e2e8f0'], borderWidth: 0 }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, cutout: '68%', plugins: { legend: { display: false } } }
+    });
+    makeDonut('donutBase', 52, '#059669');
+    makeDonut('donutWork', 30, '#2563eb');
+    makeDonut('donutInd', 45, '#4f46e5');
+    makeDonut('donutPres', 23, '#d97706');
 
-                tr.innerHTML = `
-                    <td class="py-3 px-4 font-medium text-slate-800">${r.name}</td>
-                    <td class="py-3 px-3 text-center text-slate-600">${formatVal(r.vals[0])}</td>
-                    <td class="py-3 px-3 text-center text-slate-600">${formatVal(r.vals[1])}</td>
-                    <td class="py-3 px-3 text-center text-slate-600">${formatVal(r.vals[2])}</td>
-                    <td class="py-3 px-3 text-center text-slate-600">${formatVal(r.vals[3])}</td>
-                    <td class="py-3 px-3 text-center font-bold text-blue-900 bg-blue-50/50">${formatVal(r.vals[4])}</td>
-                    <td class="py-3 px-4 text-right">
-                        <span class="inline-block px-2 py-0.5 rounded text-xs font-semibold border ${badgeClass}">${r.delta}</span>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
+    // 3. Líneas históricas
+    new Chart(document.getElementById('historyLineChart'), {
+      type: 'line',
+      data: {
+        labels: ['2C.2024', '1C.2025', '2C.2025', '1C.2026', '2C.2026 (n=55)'],
+        datasets: [
+          { label: 'Materia general', data: [8.92, 8.39, 8.56, 9.22, 9.33], borderColor: '#1e3a8a', tension: 0.3 },
+          { label: 'TP general', data: [9.23, 7.65, 9.11, 9.56, 9.56], borderColor: '#059669', tension: 0.3 },
+          { label: 'Docentes', data: [9.38, 8.91, 9.11, 9.11, 9.58], borderColor: '#0284c7', tension: 0.3 },
+          { label: 'Dictado de clases', data: [8.31, 8.13, 8.78, 7.44, 8.36], borderColor: '#d97706', tension: 0.3 },
+          { label: 'Uso de IA', data: [null, null, 7.00, 8.00, 8.75], borderColor: '#7c3aed', borderDash: [5, 4], tension: 0.3 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { min: 6.5, max: 10, grid: { color: '#f1f5f9' } } }
+      }
+    });
 
-            // ---------------------------------------------------------
-            // 5. GRÁFICO INTERACTIVO DE ECOSISTEMA TECNOLÓGICO & IA
-            // ---------------------------------------------------------
-            const stackCategories = {
-                ia: {
-                    subtitle: 'Adopción promedio: <strong>8,81 / 10</strong> (35 de 52 alumnos puntuaron 9 o 10)',
-                    labels: ['Claude / Claude Code', 'Gemini', 'GitHub Copilot', 'ChatGPT', 'OpenAI Codex', 'OpenCode', 'Figma Make'],
-                    counts: [37, 22, 13, 10, 8, 5, 1],
-                    color: '#2563EB',
-                    insightTitle: 'De Autocompletado a Agentes Autónomos',
-                    insightBullets: [
-                        '<strong>Claude / Claude Code (71,2%)</strong> y <strong>Gemini (42,3%)</strong> desplazaron a los chats tradicionales como herramientas principales.',
-                        'Permitió adoptar lenguajes desconocidos (Go, Elixir) y prototipar UI rápidamente con herramientas como <strong>Figma Make</strong>.',
-                        'Los alumnos destacan su valor para <strong>entender código de compañeros</strong>, automatizar tests y liberar tiempo para diseño arquitectónico.'
-                    ]
-                },
-                backend: {
-                    subtitle: 'Arquitectura orientada a microservicios políglotas (n = 52 respuestas)',
-                    labels: ['Python', 'Go', 'JavaScript / TS', 'Java', 'Elixir', 'Rust', 'Kotlin'],
-                    counts: [39, 28, 22, 12, 4, 2, 1],
-                    color: '#0D9488',
-                    insightTitle: 'Predominio de Python y Go en Microservicios',
-                    insightBullets: [
-                        '<strong>Python (75,0%)</strong> y <strong>Go (53,8%)</strong> lideran ampliamente como dupla estándar para servicios backend.',
-                        '<strong>JavaScript/TypeScript (42,3%)</strong> y <strong>Java (23,1%)</strong> mantienen presencia sólida en equipos con experiencia previa.',
-                        'La asistencia de agentes de IA impulsó la adopción experimental de <strong>Elixir (4)</strong> y <strong>Rust (2)</strong>.'
-                    ]
-                },
-                data: {
-                    subtitle: 'Persistencia políglota y comunicación asíncrona entre servicios',
-                    labels: ['SQL Relacional', 'MongoDB', 'Message Queues', 'AI Providers'],
-                    counts: [46, 43, 37, 18],
-                    color: '#1E3A8A',
-                    insightTitle: 'Persistencia Híbrida y Brokers de Mensajería',
-                    insightBullets: [
-                        '<strong>SQL Relacional (88,5%)</strong> y <strong>MongoDB (82,7%)</strong> operan combinados según el dominio de cada microservicio.',
-                        'El <strong>71,2% (37/52)</strong> implementó <strong>Message Queues</strong> (RabbitMQ/Kafka) para desacoplar eventos.',
-                        'El <strong>34,6% (18/52)</strong> integró directamente <strong>AI Providers</strong> y servicios como Redis, MinIO y LiveKit.'
-                    ]
-                },
-                infra: {
-                    subtitle: 'Estrategias de despliegue en nube pública y plataformas PaaS',
-                    labels: ['AWS', 'PaaS (Fly / Railway / Heroku / Render)', 'GCP'],
-                    counts: [30, 14, 7],
-                    color: '#0284C7',
-                    insightTitle: 'Pragmatismo en Cloud y PaaS',
-                    insightBullets: [
-                        '<strong>AWS (57,7%)</strong> encabeza las preferencias como plataforma cloud principal de despliegue.',
-                        'Las soluciones <strong>PaaS (26,9%)</strong> como Fly.io, Railway, Heroku y Render ganaron terreno para agilizar CI/CD y evitar bloqueos de capas gratuitas.',
-                        '<strong>GCP (13,5%)</strong> completa el mapa de infraestructura productiva.'
-                    ]
-                },
-                frontend: {
-                    subtitle: 'Ecosistema mobile-first y aplicaciones web complementarias',
-                    labels: ['React Native', 'Expo', 'ReactJS / Vite', 'Next.js', 'Android Nativo'],
-                    counts: [48, 45, 19, 6, 5],
-                    color: '#4F46E5',
-                    insightTitle: 'Hegemonía Absoluta de React Native + Expo',
-                    insightBullets: [
-                        '<strong>React Native (92,3%)</strong> junto con <strong>Expo (86,5%)</strong> constituyen el estándar de facto para el cliente mobile.',
-                        '<strong>ReactJS/Vite (36,5%)</strong> y <strong>Next.js (11,5%)</strong> se utilizan principalmente para paneles de backoffice y clientes web.',
-                        'Solo <strong>5 respuestas (9,6%)</strong> optaron por desarrollo en <strong>Android Nativo</strong>.'
-                    ]
-                }
-            };
+    // 4. Stack interactivo
+    const stackData = {
+      ia: { labels: ['Claude / Claude Code', 'Gemini', 'GitHub Copilot', 'ChatGPT', 'OpenAI Codex', 'OpenCode', 'Figma Make'], values: [39, 22, 14, 10, 9, 5, 1], color: '#4f46e5' },
+      backend: { labels: ['Python', 'Go', 'JS / TS', 'Java', 'Elixir', 'Rust', 'Kotlin'], values: [40, 31, 23, 13, 4, 2, 1], color: '#1d4ed8' },
+      datos: { labels: ['SQL Relacional', 'MongoDB', 'Message Queues', 'AI Providers'], values: [50, 47, 38, 19], color: '#0f766e' },
+      infra: { labels: ['AWS', 'PaaS (Fly/Railway/Heroku)', 'GCP', 'Azure'], values: [31, 15, 8, 3], color: '#c2410c' },
+      front: { labels: ['React Native', 'Expo', 'ReactJS / Vite', 'Next.js', 'Android Nativo'], values: [51, 48, 18, 7, 5], color: '#7e22ce' }
+    };
 
-            const ctxStack = document.getElementById('techStackChart').getContext('2d');
-            let stackChart = new Chart(ctxStack, {
-                type: 'bar',
-                data: {
-                    labels: stackCategories.ia.labels,
-                    datasets: [{
-                        label: 'Cantidad de menciones (sobre 52)',
-                        data: stackCategories.ia.counts,
-                        backgroundColor: stackCategories.ia.color,
-                        borderRadius: 6,
-                        barPercentage: 0.65
-                    }]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            backgroundColor: '#0F172A',
-                            padding: 10,
-                            cornerRadius: 8,
-                            callbacks: {
-                                label: (ctx) => {
-                                    const val = ctx.parsed.x;
-                                    const pct = ((val / 52) * 100).toFixed(1).replace('.', ',');
-                                    return ` ${val} de 52 respuestas (${pct}%)`;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            min: 0,
-                            max: 52,
-                            grid: { color: '#F1F5F9' },
-                            ticks: { stepSize: 10 }
-                        },
-                        y: {
-                            grid: { display: false },
-                            ticks: { font: { size: 12, weight: '600' }, color: '#1E293B' }
-                        }
-                    }
-                }
-            });
+    const stackChart = new Chart(document.getElementById('stackChart'), {
+      type: 'bar',
+      data: {
+        labels: stackData.ia.labels,
+        datasets: [{ label: 'Menciones (sobre 55)', data: stackData.ia.values, backgroundColor: stackData.ia.color, borderRadius: 6 }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true, max: 55, grid: { color: '#f1f5f9' } } }
+      }
+    });
 
-            const renderStackInsights = (catKey) => {
-                const cat = stackCategories[catKey];
-                document.getElementById('stackCategorySubtitle').innerHTML = cat.subtitle;
-                const box = document.getElementById('stackInsightsBox');
-                box.innerHTML = `
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600 block">Lectura Clave</span>
-                    <h4 class="text-base font-bold text-slate-900">${cat.insightTitle}</h4>
-                    <ul class="space-y-2.5 text-xs text-slate-600 leading-relaxed pt-1">
-                        ${cat.insightBullets.map(b => `<li class="flex items-start gap-2"><span class="w-1.5 h-1.5 rounded-full bg-blue-600 mt-1.5 shrink-0"></span><span>${b}</span></li>`).join('')}
-                    </ul>
-                `;
-            };
-
-            renderStackInsights('ia');
-
-            document.querySelectorAll('.stack-tab-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const catKey = btn.dataset.category;
-                    const cat = stackCategories[catKey];
-
-                    document.querySelectorAll('.stack-tab-btn').forEach(b => {
-                        b.className = 'stack-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
-                    });
-                    btn.className = 'stack-tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-blue-600 text-white shadow-sm transition cursor-pointer';
-
-                    stackChart.data.labels = cat.labels;
-                    stackChart.data.datasets[0].data = cat.counts;
-                    stackChart.data.datasets[0].backgroundColor = cat.color;
-                    stackChart.update();
-
-                    renderStackInsights(catKey);
-                });
-            });
-
-            // ---------------------------------------------------------
-            // 6. FILTRO DE TARJETAS DE HOJA DE RUTA 2027
-            // ---------------------------------------------------------
-            document.querySelectorAll('.roadmap-filter-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const filter = btn.dataset.filter;
-
-                    document.querySelectorAll('.roadmap-filter-btn').forEach(b => {
-                        b.className = 'roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition cursor-pointer';
-                    });
-                    btn.className = 'roadmap-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white transition cursor-pointer';
-
-                    document.querySelectorAll('.roadmap-card').forEach(card => {
-                        if (filter === 'all' || card.dataset.category === filter) {
-                            card.classList.remove('hidden');
-                        } else {
-                            card.classList.add('hidden');
-                        }
-                    });
-                });
-            });
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('bg-white');
         });
-    </script>
+        btn.classList.add('tab-active');
+        btn.classList.remove('bg-white');
+        const key = btn.dataset.tab;
+        stackChart.data.labels = stackData[key].labels;
+        stackChart.data.datasets[0].data = stackData[key].values;
+        stackChart.data.datasets[0].backgroundColor = stackData[key].color;
+        stackChart.update();
+      });
+    });
+  </script>
 </body>
 </html>
