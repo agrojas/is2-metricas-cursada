@@ -1,0 +1,222 @@
+{
+  "n": 55,
+  "period": {
+    "from": "13/12/2026",
+    "to": "17/12/2026"
+  },
+  "dims": {
+    "satMateria": {
+      "avg": 9.29,
+      "tens": 32,
+      "min": 7
+    },
+    "satTp": {
+      "avg": 9.53,
+      "tens": 38,
+      "min": 7
+    },
+    "temas": {
+      "avg": 8.96,
+      "tens": 27,
+      "min": 6
+    },
+    "dictado": {
+      "avg": 8.36,
+      "tens": 24,
+      "min": 4
+    },
+    "docentes": {
+      "avg": 9.55,
+      "tens": 42,
+      "min": 7
+    },
+    "tematica": {
+      "avg": 9.62,
+      "tens": 45,
+      "min": 6
+    },
+    "aporte": {
+      "avg": 9.76,
+      "tens": 47,
+      "min": 7
+    },
+    "dificultadTp": {
+      "avg": 7.49,
+      "tens": 5,
+      "min": 4
+    },
+    "carga": {
+      "avg": 8.07,
+      "tens": 9,
+      "min": 5
+    },
+    "fijacion": {
+      "avg": 9.4,
+      "tens": 36,
+      "min": 6
+    },
+    "dedPersonal": {
+      "avg": 8.38,
+      "tens": 14,
+      "min": 5
+    },
+    "dedCompaneros": {
+      "avg": 8.38,
+      "tens": 19,
+      "min": 2
+    },
+    "usoIa": {
+      "avg": 8.62,
+      "tens": 22,
+      "min": 5
+    },
+    "dificultadTpInd": {
+      "avg": 5.47,
+      "tens": 0,
+      "min": 2
+    }
+  },
+  "materias": {
+    "avg": 3.65,
+    "mode": 4
+  },
+  "base": {
+    "si": 52,
+    "no": 3
+  },
+  "work": {
+    "ft": 14,
+    "pt": 10,
+    "st": 4,
+    "no": 27
+  },
+  "tpInd": {
+    "si": 42,
+    "no": 13
+  },
+  "presencial": {
+    "si": 17,
+    "no": 38
+  },
+  "postulantes": 7,
+  "stack": {
+    "ia": [
+      {
+        "label": "Claude / Claude Code",
+        "count": 41
+      },
+      {
+        "label": "Gemini",
+        "count": 18
+      },
+      {
+        "label": "GitHub Copilot",
+        "count": 9
+      },
+      {
+        "label": "OpenAI Codex",
+        "count": 8
+      },
+      {
+        "label": "ChatGPT",
+        "count": 6
+      },
+      {
+        "label": "OpenCode",
+        "count": 5
+      },
+      {
+        "label": "Figma Make",
+        "count": 1
+      }
+    ],
+    "backend": [
+      {
+        "label": "Python",
+        "count": 41
+      },
+      {
+        "label": "Go",
+        "count": 35
+      },
+      {
+        "label": "JS / TS",
+        "count": 21
+      },
+      {
+        "label": "Java",
+        "count": 15
+      },
+      {
+        "label": "Elixir",
+        "count": 4
+      },
+      {
+        "label": "Rust",
+        "count": 2
+      },
+      {
+        "label": "Kotlin",
+        "count": 1
+      }
+    ],
+    "data": [
+      {
+        "label": "SQL relacional",
+        "count": 52
+      },
+      {
+        "label": "MongoDB",
+        "count": 49
+      },
+      {
+        "label": "Message Queues",
+        "count": 39
+      },
+      {
+        "label": "AI Providers",
+        "count": 18
+      }
+    ],
+    "infra": [
+      {
+        "label": "AWS",
+        "count": 34
+      },
+      {
+        "label": "PaaS (Fly/Railway/Heroku/Render)",
+        "count": 13
+      },
+      {
+        "label": "GCP",
+        "count": 7
+      },
+      {
+        "label": "Azure",
+        "count": 3
+      }
+    ],
+    "frontend": [
+      {
+        "label": "Expo",
+        "count": 50
+      },
+      {
+        "label": "React Native",
+        "count": 47
+      },
+      {
+        "label": "ReactJS / Vite",
+        "count": 16
+      },
+      {
+        "label": "Next.js",
+        "count": 6
+      },
+      {
+        "label": "Android Nativo",
+        "count": 6
+      }
+    ]
+  }
+}
